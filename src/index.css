@@ -1,0 +1,101 @@
+/* 
+  Removed Google Fonts Import. 
+  Calisto MT is a standard system font. 
+  If you need a web font version, you must host it or find a similar Google Font (e.g., Prata or EB Garamond).
+*/
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Genika Palette Conversion */
+    
+    /* Background: #c2beb3 -> HSL(41, 11%, 73%) */
+    --background: 41 11% 73%;
+    --foreground: 43 8% 18%; /* Based on #312f2a for contrast */
+
+    /* Card: Slightly lighter than background for depth */
+    --card: 41 11% 76%;
+    --card-foreground: 43 8% 18%;
+
+    --popover: 41 11% 78%;
+    --popover-foreground: 43 8% 18%;
+
+    /* Primary: #483627 -> HSL(27, 30%, 22%) */
+    --primary: 27 30% 22%;
+    --primary-foreground: 41 11% 90%; /* Light text on primary */
+
+    /* Secondary: #504d49 -> HSL(33, 5%, 30%) */
+    --secondary: 33 5% 30%;
+    --secondary-foreground: 41 11% 90%;
+
+    /* Muted: #504d49 variant */
+    --muted: 33 5% 85%;
+    --muted-foreground: 33 5% 35%;
+
+    /* Accent: #483627 */
+    --accent: 27 30% 22%;
+    --accent-foreground: 41 11% 90%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* Border: #504d49 -> HSL(33, 5%, 30%) */
+    --border: 33 5% 60%;
+    --input: 33 5% 60%;
+    --ring: 27 30% 22%;
+
+    --radius: 0.375rem;
+
+    /* Named Aliases for the Palette */
+    --cream: 41 11% 73%; /* Matches #c2beb3 */
+    --warm-beige: 33 5% 30%; /* Matches #504d49 */
+    --soft-brown: 27 30% 22%; /* Matches #483627 */
+    --dark-brown: 43 8% 18%; /* Matches #312f2a */
+    
+    /* Fonts */
+    --font-serif: 'Calisto MT', 'Calisto', 'Bookman Old Style', 'Georgia', serif;
+    --font-sans: 'Calisto MT', 'Calisto', 'Bookman Old Style', 'Georgia', serif; 
+
+    /* Shadows (Adjusted for dark backgrounds if necessary) */
+    --shadow-soft: 0 4px 20px -4px hsl(27 30% 22% / 0.15);
+    --shadow-elevated: 0 12px 40px -8px hsl(27 30% 22% / 0.20);
+
+    /* Sidebar (Updated to match new palette) */
+    --sidebar-background: 41 11% 75%;
+    --sidebar-foreground: 43 8% 18%;
+    --sidebar-primary: 27 30% 22%;
+    --sidebar-primary-foreground: 41 11% 90%;
+    --sidebar-accent: 33 5% 85%;
+    --sidebar-accent-foreground: 43 8% 18%;
+    --sidebar-border: 33 5% 60%;
+    --sidebar-ring: 27 30% 22%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans); /* Genika uses Calisto MT for body text */
+    /* Ensure text is legible on the beige background */
+    color: hsl(var(--dark-brown)); 
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    font-weight: 700; /* Calisto MT Bold */
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+}
